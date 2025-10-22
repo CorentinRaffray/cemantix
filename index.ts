@@ -4,6 +4,7 @@ function handlePreFlightRequest(): Response {
       headers: {
         "Access-Control-Allow-Origin": "*",
         "Access-Control-Allow-Headers": "content-type",
+        "Access-Control-Allow-Methods": "GET,OPTIONS",
       },
     });
   }
@@ -15,7 +16,8 @@ function handlePreFlightRequest(): Response {
 
     const url = new URL(_req.url);
     const userWord = url.searchParams.get("word");
-  
+    console.log("/api/similarity received word:", userWord);
+
     if (!userWord) {
       return new Response("Missing 'word' query parameter", { status: 400 });
     }
@@ -46,6 +48,7 @@ function handlePreFlightRequest(): Response {
             "Content-Type": "application/json",
             "Access-Control-Allow-Origin": "*",
             "Access-Control-Allow-Headers": "content-type",
+            "Access-Control-Allow-Methods": "GET,OPTIONS"
           },
         });
       }
@@ -59,6 +62,7 @@ function handlePreFlightRequest(): Response {
           "Content-Type": "application/json",
           "Access-Control-Allow-Origin": "*",
           "Access-Control-Allow-Headers": "content-type",
+          "Access-Control-Allow-Methods": "GET,OPTIONS"
         },
       });
     } catch (error) {
